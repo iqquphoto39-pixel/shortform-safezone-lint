@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shortform-safezone-lint"
+version = "0.1.0"
+description = "Pre-upload CLI linter for vertical short-form videos (TikTok, Instagram Reels, YouTube Shorts)."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "iqquphoto39-pixel" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/iqquphoto39-pixel/shortform-safezone-lint"
+
+[project.optional-dependencies]
+test = ["pytest>=7.0.0"]
+
+[project.scripts]
+shortform-safezone-lint = "shortform_safezone_lint.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+shortform_safezone_lint = ["rules.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

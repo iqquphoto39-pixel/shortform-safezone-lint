@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "defaults": {
+    "audio": {
+      "silence_threshold_db": -40.0,
+      "min_silence_sec": 1.0,
+      "max_silent_ratio": 0.5,
+      "source": "community estimate",
+      "note": "Heuristic defaults for detecting mostly silent audio tracks; override with --rules if needed."
+    }
+  },
+  "platforms": {
+    "tiktok": {
+      "resolution": {
+        "value": "1080x1920",
+        "source": "community estimate",
+        "note": "Standard 1080p vertical export target (9:16). Official TikTok Ads docs specify >=540x960 minimum for 9:16."
+      },
+      "aspect_ratio": {
+        "value": "9:16",
+        "source_url": "https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads",
+        "checked_on": "2026-12-14",
+        "note": "Vertical 9:16 aspect ratio recommended for full-screen feed display."
+      },
+      "upload_limits": {
+        "max_duration_sec": {
+          "value": 600,
+          "source_url": "https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads",
+          "checked_on": "2026-12-14",
+          "note": "Up to 10 minutes (600s) per TikTok Auction In-Feed Ads specifications; organic post duration limits vary by account and upload path."
+        },
+        "max_file_size_bytes": {
+          "value": 524288000,
+          "source_url": "https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads",
+          "checked_on": "2026-12-14",
+          "note": "500 MB cap from TikTok Auction In-Feed Ads specifications; organic web and mobile app limits vary by upload path."
+        },
+        "allowed_containers": {
+          "value": ["mp4", "mov"],
+          "source_url": "https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads",
+          "checked_on": "2026-12-14",
+          "note": "TikTok Ads also accepts mpeg, 3gp, and avi; this tool narrows the default to mp4 and mov as the common subset across all three platforms."
+        }
+      },
+      "unsafe_areas": {
+        "top": "8%",
+        "bottom": "15%",
+        "left": "2%",
+        "right": "12%",
+        "source": "community estimate",
+        "note": "Approximate UI overlay margins (not official fixed percentages); actual UI layout varies by device and app version."
+      },
+      "description": "Right side for action buttons, bottom for caption and audio info, top for navigation tabs."
+    },
+    "ig": {
+      "resolution": {
+        "value": "1080x1920",
+        "source": "community estimate",
+        "note": "Standard 1080p vertical export target (9:16). Meta Instagram Graph API docs specify max 1920px width and 9:16 recommended."
+      },
+      "aspect_ratio": {
+        "value": "9:16",
+        "source_url": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "checked_on": "2026-12-14",
+        "note": "9:16 recommended for Reels to avoid cropping or letterboxing."
+      },
+      "upload_limits": {
+        "max_duration_sec": {
+          "value": 900,
+          "source_url": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+          "checked_on": "2026-12-14",
+          "note": "15 minutes maximum for Reels publishing via Instagram Graph API. In-app Reels support up to 20 minutes, while Reels over 3 minutes may not be recommended to non-followers; override via --rules for stricter caps."
+        },
+        "max_file_size_bytes": {
+          "value": 314572800,
+          "source_url": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+          "checked_on": "2026-12-14",
+          "note": "300 MB limit for Instagram Graph API Reels container ingestion; direct in-app uploads may allow larger files."
+        },
+        "allowed_containers": {
+          "value": ["mp4", "mov"],
+          "source_url": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+          "checked_on": "2026-12-14",
+          "note": "MOV or MP4 (MPEG-4 Part 14) required for Reels containers."
+        }
+      },
+      "unsafe_areas": {
+        "top": "10%",
+        "bottom": "20%",
+        "left": "2%",
+        "right": "10%",
+        "source": "community estimate",
+        "note": "Approximate UI overlay margins (not official fixed percentages); actual UI layout varies by device and app version."
+      },
+      "description": "Bottom for caption and interaction controls, right side for likes, comments, and share icons."
+    },
+    "shorts": {
+      "resolution": {
+        "value": "1080x1920",
+        "source": "community estimate",
+        "note": "Standard 1080p vertical export target (9:16). YouTube Help lists 1080p as standard HD and supports 9:16 vertical Shorts."
+      },
+      "aspect_ratio": {
+        "value": "9:16",
+        "source_url": "https://support.google.com/youtube/answer/15424877",
+        "checked_on": "2026-12-14",
+        "note": "YouTube Shorts require a vertical (9:16) or square (1:1) aspect ratio."
+      },
+      "upload_limits": {
+        "max_duration_sec": {
+          "value": 180,
+          "source_url": "https://support.google.com/youtube/answer/15424877",
+          "checked_on": "2026-12-14",
+          "note": "YouTube Shorts support vertical or square videos up to 3 minutes (180 seconds) in length."
+        },
+        "max_file_size_bytes": {
+          "value": 274877906944,
+          "source_url": "https://support.google.com/youtube/answer/71673",
+          "checked_on": "2026-12-14",
+          "note": "Maximum upload limit is 256 GB or 12 hours, whichever is less; unverified accounts are limited to 15 minutes by default."
+        },
+        "allowed_containers": {
+          "value": ["mp4", "mov"],
+          "source_url": "https://support.google.com/youtube/troubleshooter/2888402",
+          "additional_source_urls": [
+            "https://support.google.com/youtube/answer/1722171"
+          ],
+          "checked_on": "2026-12-14",
+          "note": "YouTube supported file formats list .MP4 and .MOV (troubleshooter/2888402); recommended upload encoding lists MP4 (answer/1722171). Narrowed to mp4 and mov as the common subset across all three platforms."
+        }
+      },
+      "unsafe_areas": {
+        "top": "5%",
+        "bottom": "25%",
+        "left": "0%",
+        "right": "15%",
+        "source": "community estimate",
+        "note": "Approximate UI overlay margins (not official fixed percentages); actual UI layout varies by device and app version."
+      },
+      "description": "Right side for action buttons, bottom heavily covered by title, caption, and channel info."
+    }
+  }
+}
